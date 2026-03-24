@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <title>500 BEATS - SQUAD 2026</title>
+
+  <style>:root {
+      --bg-body: #050505;
+      --bg-card: rgba(20, 20, 20, 0.65);
+      --bg-input: rgba(30, 30, 30, 0.8);
+      --border-default: rgba(255, 255, 255, 0.1);
+      --text-main: #ffffff;
+      --text-muted: #999999;
+      --radius: 16px;
+
+      --glow-primary: rgba(60, 190, 190, 0.20);
+      --glow-secondary: rgba(184, 0, 0, 0.20);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      padding-bottom: 80px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -2;
+      background-image:
+        radial-gradient(circle at 10% 20%, var(--glow-primary) 0%, transparent 60%),
+        radial-gradient(circle at 90% 80%, var(--glow-secondary) 0%, transparent 60%),
+        radial-gradient(circle at 50% 50%, rgba(10,10,10,1) 0%, rgba(0,0,0,0) 100%);
+      background-size: cover;
+      transition: background-image 1.5s ease;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+      opacity: 0.07;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2 { margin: 0; font-weight: 800; text-transform: uppercase; }
+
+    header {
+      text-align: center;
+      padding: 25px 0 20px 0;
+      margin-bottom: 10px;
+    }
+
+    .main-title {
+      font-size: 2.2rem;
+      line-height: 1;
+      margin-bottom: 6px;
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      background: linear-gradient(180deg, #FFFFFF 20%, #AAAAAA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.25));
+      animation: titleFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .sub-title {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    .counter-wrapper {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .counter-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .count-current {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #fff;
+      letter-spacing: -3px;
+      text-shadow: 0 0 30px rgba(255,255,255,0.2);
+    }
+
+    .count-divider {
+      font-size: 2rem;
+      color: rgba(255,255,255,0.3);
+      font-weight: 300;
+    }
+
+    .count-goal {
+      font-size: 2rem;
+      color: rgba(255,255,255,0.3);
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+
+    100% { background-position: 200% 50%; }
+    }
+
+    }
+
+    .section-separator {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+      margin: 0 auto 30px auto;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    #form-card { z-index: 20; }
+
+    .card-header {
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      border-left: 3px solid #fff;
+      padding-left: 12px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: border-color 0.3s ease;
+    }
+
+    label {
+      display: block;
+      font-size: 0.7rem;
+      color: #ccc;
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .input-box {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      color: #fff;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      appearance: none;
+      height: 52px;
+      transition: all 0.2s;
+    }
+
+    .input-box:focus {
+      border-color: rgba(255,255,255,0.5);
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+
+    select.input-box {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 15px;
+      color: #fff;
+    }
+
+    .custom-select-wrapper {
+      position: relative;
+      user-select: none;
+      margin-bottom: 20px;
+      z-index: 10;
+    }
+
+    .custom-select-trigger {
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .custom-select-trigger:active { background: rgba(50,50,50,0.8); }
+
+    .custom-select-trigger .arrow {
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid #888;
+      transition: transform 0.2s;
+    }
+
+    .custom-select-wrapper.open .arrow { transform: rotate(180deg); }
+
+    .custom-options {
+      position: absolute;
+      top: 60px; left: 0; right: 0;
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      z-index: 1000;
+      opacity: 0; visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.2s;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+      overflow: hidden;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .custom-select-wrapper.open .custom-options {
+      opacity: 1; visibility: visible;
+      transform: translateY(0);
+    }
+
+    .custom-option {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.2s;
+    }
+
+    .custom-option:last-child { border-bottom: none; }
+    .custom-option:hover { background: rgba(255,255,255,0.1); }
+    .custom-option.selected { background: rgba(255,255,255,0.15); color: #fff; }
+
+    .flavor-dot-small {
+      width: 16px; height: 16px; border-radius: 50%;
+      box-shadow: 0 0 6px rgba(0,0,0,0.8);
+      border: 1px solid rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: transform 0.1s, box-shadow 0.3s;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+    }
+
+    .btn-action:active { transform: scale(0.96); filter: brightness(0.9); }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-today {
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      color: #fff;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      height: 52px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .btn-today:active { transform: scale(0.96); background: rgba(255,255,255,0.1); }
+
+    .ranking-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      padding: 4px 0;
+      border-radius: 4px;
+      transition: transform 0.2s ease, background 0.2s;
+    }
+
+    .ranking-row:hover {
+      transform: translateX(5px);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .rk-name { width: 90px; font-weight: bold; color: #eee; }
+    .rk-track { flex: 1; height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; margin: 0 12px; }
+    .rk-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease-out; }
+    .rk-val { width: 30px; text-align: right; font-weight: bold; color: #fff; }
+
+    .hist-item {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .hist-item:hover { background: rgba(255,255,255,0.02); }
+    .hist-info { display: flex; align-items: center; gap: 12px; }
+    .hist-dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 5px rgba(255,255,255,0.3); }
+    .hist-text strong { display: block; font-size: 1rem; margin-bottom: 4px; color: #fff; font-weight: 600; }
+    .hist-text span { color: var(--text-muted); font-size: 0.85rem; }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(15px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .modal-content {
+      text-align: center;
+      padding: 30px;
+      width: 90%;
+      max-width: 400px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .svg-container {
+      width: 120px; height: 120px; margin: 0 auto 20px auto;
+      border-radius: 50%; background: #0a0a0a; border: 2px solid #222;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .svg-container svg { width: 60px; height: 60px; color: #fff; animation: cheers 1s infinite alternate; }
+
+    @keyframes cheers { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+
+    .modal-title { font-size: 1.8rem; margin-bottom: 10px; color: #fff; }
+
+    .btn-modal {
+      width: 100%;
+      padding: 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-add-more {
+      background: #00FF7F;
+      color: #000;
+      box-shadow: 0 4px 15px rgba(0,255,127,0.2);
+      transition: transform 0.1s;
+    }
+
+    .btn-add-more:active { transform: scale(0.97); }
+
+    .btn-close {
+      background: transparent;
+      border: 1px solid #444;
+      color: #888;
+    }
+
+    .warn-offline {
+      color: #FF4500;
+      font-size: 0.75rem;
+      text-align: center;
+      margin-top: 15px;
+      border: 1px solid #333;
+      padding: 8px;
+      border-radius: 8px;
+      background: #0a0a0a;
+      display: none;
+    }
+
+    .warn-offline.show { display: block; }
+
+    .system-status {
+      margin-top: 40px;
+      padding: 15px;
+      background: rgba(10, 10, 10, 0.8);
+      border-top: 1px solid #222;
+      color: #555;
+      font-size: 0.75rem;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .system-status:active { background: #111; }
+    .st-ok { color: #00FF7F; }
+    .st-err { color: #FF4500; }
+
+    #loader-screen {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: #000;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s;
+    }
+
+    #loader-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-spin-modern {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      border-top-color: #B80000;
+      border-right-color: #3CBEBE;
+      border-bottom-color: #175D8C;
+      border-left-color: #FFE51F;
+      animation: modernSpin 0.8s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.1);
+    }
+
+    .loader-text {
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      animation: pulseText 1.5s infinite ease-in-out;
+    }
+
+    @keyframes modernSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes pulseText { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* PROGRESS BAR: Hot Orange Pulse + Liquid Glass */
+.progress-container {
+    height: 18px;
+    background: #1a1a1a; /* cinza escuro chapado */
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 34px;
+}
+
+
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(90deg,
+    #FFD700 0%,
+    #FF8C00 22%,
+    #FF4500 55%,
+    #FF1493 100%
+  );
+  background-size: 160% 100%;
+  animation: liquidShift 6s linear infinite, pulseGlass 1.5s infinite;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    inset 0 -10px 18px rgba(0,0,0,0.25),
+    0 0 15px rgba(255, 215, 0, 0.35),
+    0 0 25px rgba(255, 69, 0, 0.35);
+}
+
+@keyframes liquidShift {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 160% 50%; }
+}
+
+@keyframes pulseGlass {
+  0% {
+    opacity: 0.86;
+    filter: saturate(1.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.22),
+      inset 0 -10px 18px rgba(0,0,0,0.25),
+      0 0 15px rgba(255, 215, 0, 0.35),
+      0 0 25px rgba(255, 69, 0, 0.30);
+  }
+  50% {
+    opacity: 1;
+    filter: saturate(1.25);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.28),
+      inset 0 -10px 18px rgba(0,0,0,0.22),
+      0 0 15px rgba(255, 20, 147, 0.28),
+      0 0 28px rgba(255, 69, 0, 0.42);
+  }
+  100% {
+    opacity: 0.86;
+    filter: saturate(1.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.22),
+      inset 0 -10px 18px rgba(0,0,0,0.25),
+      0 0 15px rgba(255, 215, 0, 0.35),
+      0 0 25px rgba(255, 69, 0, 0.30);
+  }
+}
+
+.progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.18) 35%,
+    rgba(255,255,255,0.55) 50%,
+    rgba(255,255,255,0.18) 65%,
+    transparent 100%
+  );
+
+  transform: translateX(-120%);
+  animation: glassShimmer 2.6s infinite;
+  opacity: 0.6;
+}
+
+@keyframes glassShimmer {
+  100% { transform: translateX(120%); }
+}
+
+.progress-bar::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  right: -18px;
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+
+  background: radial-gradient(circle,
+    rgba(255,255,255,0.45),
+    rgba(255,255,255,0.08) 45%,
+    transparent 70%
+  );
+
+  opacity: 0.7;
+  pointer-events: none;
+}
+/* END PROGRESS BAR */
+
+/* 8. Fire Pulse (Hot Pink Style + Fire Colors) */
+.pb-style-8 {
+    background: linear-gradient(90deg, #550000 0%, #AA0000 30%, #FF4500 70%, #FFD700 100%);
+    height: 100%;
+    border-radius: 50px;
+    box-shadow: 0 0 15px #FF4500;
+    animation: pulseFireBar 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseFireBar {
+    0% {
+        opacity: 0.85;
+        box-shadow: 0 0 10px #FF4500;
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 20px #FF4500, 0 0 40px #FFD700;
+    }
+    100% {
+        opacity: 0.85;
+        box-shadow: 0 0 10px #FF4500;
+    }
+}</style>
+
+  <link rel="canonical" href="https://squad.app.br/">
+  <meta name="description" content="A meta deste grupo é beber coletivamente 500 latas de Beats em 2026. Sempre que alguém beber, registre aqui.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SQUAD">
+  <meta property="og:title" content="500 BEATS EM 2026">
+  <meta property="og:description" content="A meta deste grupo é beber coletivamente 500 latas de Beats em 2026. Sempre que alguém beber, registre aqui.">
+  <meta property="og:url" content="https://squad.app.br/">
+  <meta property="og:image" content="https://squad.app.br/share.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="896">
+  <meta property="og:image:height" content="896">
+  <meta property="og:image:alt" content="Foto do squad no carnaval">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="500 BEATS EM 2026">
+  <meta name="twitter:description" content="A meta deste grupo é beber coletivamente 500 latas de Beats em 2026. Sempre que alguém beber, registre aqui.">
+  <meta name="twitter:image" content="https://squad.app.br/share.jpg?v=2">
+</head>
+
+<body>
+  <div id="loader-screen">
+    <div class="loader-spin-modern"></div>
+    <div class="loader-text">CARREGANDO GOLES...</div>
+  </div>
+
+  <div id="modal-lenda" class="modal-overlay">
+    <div class="modal-content">
+      <div class="svg-container">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 10h-3V6H6v12h11v-3" />
+          <path d="M6 9h10" />
+          <path d="M6 14h6" />
+          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          <line x1="17" y1="13" x2="22" y2="13" />
+          <line x1="17" y1="9" x2="22" y2="9" />
+          <line x1="22" y1="9" x2="22" y2="13" />
+        </svg>
+      </div>
+      <h2 class="modal-title">MAIS UMA, LENDA!</h2>
+      <p style="color: #888; margin-bottom: 30px;">
+        Faltam <span id="modal-missing-count" style="color: #fff; font-weight: bold;"></span> pra meta.
+      </p>
+      <button id="btn-modal-add" class="btn-modal btn-add-more">Mandar outra</button>
+      <button id="btn-modal-close" class="btn-modal btn-close">Fechar</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <h1 class="main-title">500 BEATS EM 2026</h1>
+      <div class="sub-title">DESAFIO DO SQUAD</div>
+    </header>
+
+    <div class="counter-wrapper">
+      <div class="counter-box">
+        <span class="count-current" id="total-display">0</span>
+        <span class="count-divider">/</span>
+        <span class="count-goal">500</span>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar pb-style-8" id="prog-bar"></div>
+    </div>
+
+    <div class="section-separator"></div>
+
+    <div class="card" id="form-card">
+      <div class="card-header" id="form-header">REGISTRAR O GOLE</div>
+
+      <label>QUEM É A LENDA?</label>
+      <select id="in-name" class="input-box"></select>
+
+      <label>QUAL SABOR?</label>
+      <div class="custom-select-wrapper" id="flavor-select-wrapper">
+        <div class="custom-select-trigger" id="flavor-trigger">
+          <span>Selecione...</span>
+          <div class="arrow"></div>
+        </div>
+        <div class="custom-options" id="flavor-options"></div>
+      </div>
+      <input type="hidden" id="in-flavor">
+
+      <label>QUANDO?</label>
+      <div class="date-grid">
+        <input type="date" id="in-date" class="input-box" style="margin-bottom:0;">
+        <button id="btn-today" class="btn-today">HOJE</button>
+      </div>
+
+      <button id="btn-add" class="btn-action">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        ADICIONAR
+      </button>
+    </div>
+
+    <div class="card" id="obs-card">
+      <div class="card-header" style="border-left-color:#fff;">OBSERVAÇÕES</div>
+      <div style="color:#bbb; font-size:0.95rem; line-height:1.55;">
+        <div style="margin-bottom:10px;">1) Para excluir ou editar um registro, contate o Gabriel.</div>
+        <div style="margin-bottom:10px;">2) Cada registro equivale a uma latinha de 269 ml.</div>
+        <div style="margin-bottom:10px;">3) Para um latão de 473 ml, faça 2 registros.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="border-left-color: #fff;">RANKING GERAL</div>
+      <div id="ranking-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="border-left-color: #fff;">SABORES</div>
+      <div id="flavor-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="border-left-color: #fff;">HISTÓRICO RECENTE</div>
+      <div id="history-list"></div>
+    </div>
+
+    <div id="offline-msg" class="warn-offline"></div>
+
+    <div id="system-status" class="system-status">📡 INICIANDO TESTE DE REDE...</div>
+  </div>
+
+  <script>
+    const GOAL = 500;
+
+const NAMES = ["Arthur","Bruno","Daniel","Denis","Gabriel","Henrique","Iury","Ludmila","Luiz"];
+
+    const FLAVORS = [
+      { name: "Caipirinha",   style: "background: linear-gradient(135deg, #E7B923, #62E476);", pureColor: "#E7B923" },
+      { name: "Ginger",       style: "background: linear-gradient(135deg, #DA1BB7, #EB8933);", pureColor: "#DA1BB7" },
+      { name: "Green Mix",    style: "background: #027F49;", pureColor: "#027F49" },
+      { name: "GT",           style: "background: #3CBEBE;", pureColor: "#3CBEBE" },
+      { name: "Mint",         style: "background: linear-gradient(135deg, #7FFFD4, #009975);", pureColor: "#009975" },
+      { name: "Red Mix",      style: "background: #B80000;", pureColor: "#B80000" },
+      { name: "Sense",        style: "background: #175D8C;", pureColor: "#175D8C" },
+      { name: "Tropical Mix", style: "background: #EBBB1E;", pureColor: "#EBBB1E" }
+    ].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'}));
+
+    const ENABLED_FLAVOR_NAMES = [
+      // "Caipirinha",
+      // "Ginger",
+      "Green Mix",
+      "GT",
+      // "Mint",
+      // "Moscow Mule",
+      "Red Mix",
+      "Sense",
+      "Tropical Mix"
+    ];
+    const ENABLED_FLAVOR_SET = new Set(ENABLED_FLAVOR_NAMES);
+    const ENABLED_FLAVORS = FLAVORS.filter(({ name }) => ENABLED_FLAVOR_SET.has(name));
+
+    const FLAVOR_MAP = {
+      "Green Mix": "Green Mix",
+      "Red Mix": "Red Mix",
+      "Sense": "Sense",
+      "Tropical Mix": "Tropical Mix",
+      "GT": "GT",
+      "Caipirinha": "Tropical Mix",
+      "Ginger": "Ginger",
+      "Mint": "Mint",
+
+      "Verde": "Green Mix",
+      "Vermelha": "Red Mix",
+      "Azul": "Sense",
+      "Amarela": "Tropical Mix"
+    };
+
+    function normalizeFlavor(v) {
+      const key = String(v || "").trim();
+      return FLAVOR_MAP[key] || key;
+    }
+
+    const STORAGE_KEY = "squad_v7_local_only";
+
+    const CSV_FALLBACK = `Data,Nome,Sabor,criado_em
+2026-01-01,Gabriel,Green Mix,2026-01-01T14:30:00
+2026-01-01,Ludmila,Red Mix,2026-01-01T15:00:00
+2026-01-02,Luiz,GT,2026-01-02T18:20:00
+2026-01-02,Denis,Sense,2026-01-02T19:45:00
+2026-01-03,Arthur,Amarela,2026-01-03T21:00:00
+2026-01-03,Iury,Verde,2026-01-03T22:15:00
+2026-01-04,Bruno,GT,2026-01-04T23:30:00`;
+
+    let entries = [];
+
+    const $ = id => document.getElementById(id);
+    const els = {
+      total: $('total-display'),
+      bar: $('prog-bar'),
+      name: $('in-name'),
+      flavorInput: $('in-flavor'),
+      flavorWrapper: $('flavor-select-wrapper'),
+      flavorTrigger: $('flavor-trigger'),
+      flavorOptions: $('flavor-options'),
+      date: $('in-date'),
+      ranking: $('ranking-list'),
+      flavors: $('flavor-list'),
+      history: $('history-list'),
+      offlineMsg: $('offline-msg'),
+      status: $('system-status'),
+      loaderScreen: $('loader-screen'),
+      modal: $('modal-lenda'),
+      modalMissing: $('modal-missing-count'),
+      btnModalAdd: $('btn-modal-add'),
+      btnModalClose: $('btn-modal-close'),
+      formCard: $('form-card'),
+      formHeader: $('form-header'),
+      btnAdd: $('btn-add'),
+      btnToday: $('btn-today')
+    };
+
+    const uuid = () => Math.random().toString(36).slice(2, 11);
+    const today = () => new Date().toISOString().split('T')[0];
+
+    const GLOW_CYCLE = [
+      "#EBBB1E",
+      "#175D8C",
+      "#027F49",
+      "#B80000",
+      "#3CBEBE",
+      "#DA1BB7",
+      "#009975",
+      "#E7B923"
+    ];
+
+    let glowCycleIdx = 0;
+    let glowCycleTimer = null;
+
+    function hexToRgb(hex) {
+      const h = String(hex || "").replace("#","").trim();
+      const r = parseInt(h.substring(0,2), 16);
+      const g = parseInt(h.substring(2,4), 16);
+      const b = parseInt(h.substring(4,6), 16);
+      return { r, g, b };
+    }
+
+    function setGlowPair(hexA, hexB, a1 = 0.22, a2 = 0.12) {
+      const root = document.documentElement;
+      const A = hexToRgb(hexA);
+      const B = hexToRgb(hexB);
+      root.style.setProperty('--glow-primary', `rgba(${A.r}, ${A.g}, ${A.b}, ${a1})`);
+      root.style.setProperty('--glow-secondary', `rgba(${B.r}, ${B.g}, ${B.b}, ${a2})`);
+    }
+
+    function stopGlowCycle() {
+      if (glowCycleTimer) clearInterval(glowCycleTimer);
+      glowCycleTimer = null;
+    }
+
+    function startGlowCycle() {
+      if (glowCycleTimer) return;
+
+      const a = GLOW_CYCLE[glowCycleIdx % GLOW_CYCLE.length];
+      const b = GLOW_CYCLE[(glowCycleIdx + 1) % GLOW_CYCLE.length];
+      setGlowPair(a, b);
+
+      glowCycleTimer = setInterval(() => {
+        glowCycleIdx = (glowCycleIdx + 1) % GLOW_CYCLE.length;
+        const c1 = GLOW_CYCLE[glowCycleIdx % GLOW_CYCLE.length];
+        const c2 = GLOW_CYCLE[(glowCycleIdx + 1) % GLOW_CYCLE.length];
+        setGlowPair(c1, c2);
+      }, 9000);
+    }
+
+    function pauseGlowCycle(ms = 14000) {
+      stopGlowCycle();
+      setTimeout(() => startGlowCycle(), ms);
+    }
+
+    function applyDynamicGlobalTheme(flavorName) {
+      const fName = flavorName ? normalizeFlavor(flavorName) : "";
+      if (!fName) { startGlowCycle(); return; }
+
+      const flavorObj = FLAVORS.find(f => f.name === fName);
+      if (!flavorObj) { startGlowCycle(); return; }
+
+      stopGlowCycle();
+
+      const dominant = flavorObj.pureColor || "#ffffff";
+      const idx = GLOW_CYCLE.map(x => x.toLowerCase()).indexOf(String(dominant).toLowerCase());
+      const secondary = (idx >= 0) ? GLOW_CYCLE[(idx + 1) % GLOW_CYCLE.length] : GLOW_CYCLE[(glowCycleIdx + 1) % GLOW_CYCLE.length];
+
+      setGlowPair(dominant, secondary, 0.28, 0.15);
+    }
+
+    function updateFormTheme(flavorName) {
+      const fName = flavorName ? normalizeFlavor(flavorName) : "";
+
+      if (!fName) {
+        applyDynamicGlobalTheme(null);
+        els.formCard.style.borderColor = "var(--border-default)";
+        els.formHeader.style.borderLeftColor = "#fff";
+        els.btnAdd.style.background = "#fff";
+        return;
+      }
+
+      applyDynamicGlobalTheme(fName);
+      pauseGlowCycle(16000);
+
+      const flavorObj = FLAVORS.find(f => f.name === fName);
+      if (flavorObj) {
+        els.formCard.style.borderColor = flavorObj.pureColor;
+        els.formHeader.style.borderLeftColor = flavorObj.pureColor;
+        els.btnAdd.style.background = "";
+        els.btnAdd.setAttribute("style", `background: ${flavorObj.style.replace('background: ', '')}`);
+      }
+    }
+
+    function resetFlavorSelector() {
+      els.flavorInput.value = "";
+      els.flavorTrigger.innerHTML = `<span>Selecione...</span><div class="arrow"></div>`;
+      document.querySelectorAll('.custom-option').forEach(el => el.classList.remove('selected'));
+      updateFormTheme(null);
+    }
+
+    function selectFlavor(flavorName) {
+      els.flavorInput.value = flavorName;
+
+      document.querySelectorAll('.custom-option').forEach(el => el.classList.remove('selected'));
+      const selectedOpt = Array.from(els.flavorOptions.children).find(el => el.dataset.value === flavorName);
+      if (selectedOpt) selectedOpt.classList.add('selected');
+
+      const flavorObj = FLAVORS.find(f => f.name === flavorName);
+      if (flavorObj) {
+        els.flavorTrigger.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span>${flavorObj.name}</span>
+            <div class="flavor-dot-small" style="${flavorObj.style}"></div>
+          </div>
+          <div class="arrow"></div>
+        `;
+        els.flavorWrapper.classList.remove('open');
+        updateFormTheme(flavorName);
+      }
+    }
+
+    function parseCSV(csvText) {
+      const lines = String(csvText || "").trim().split('\n');
+      const data = [];
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const cols = line.split(',');
+        if (cols.length >= 3) {
+          data.push({
+            id: 'csv-' + i,
+            date: String(cols[0] || '').trim(),
+            name: String(cols[1] || '').trim(),
+            flavor: normalizeFlavor(cols[2]),
+            criado_em: String(cols[3] || '').trim()
+          });
+        }
+      }
+      return data;
+    }
+
+    function saveLocal() {
+      const newEntries = entries.filter(e => !String(e.id).startsWith('csv-'));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(newEntries));
+    }
+
+    async function loadHybridData(force = false) {
+      let csvEntries = [];
+      let localEntries = [];
+
+      const bust = Date.now().toString() + (force ? "_force" : "_soft");
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2500);
+
+        const response = await fetch(`/database.csv?cb=${bust}`, {
+          signal: controller.signal,
+          cache: "no-store"
+        });
+
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const text = await response.text();
+          csvEntries = parseCSV(text);
+        } else {
+          throw new Error("CSV não encontrado");
+        }
+      } catch (e) {
+        els.offlineMsg.innerHTML = "⚠️ MODO OFFLINE (timeout). Mostrando dados locais.";
+        els.offlineMsg.classList.add('show');
+        csvEntries = parseCSV(CSV_FALLBACK);
+      }
+
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        try { localEntries = JSON.parse(stored) || []; } catch { localEntries = []; }
+      }
+
+      localEntries.forEach(e => { e.flavor = normalizeFlavor(e.flavor); });
+      csvEntries.forEach(e => { e.flavor = normalizeFlavor(e.flavor); });
+
+      entries = [...localEntries, ...csvEntries];
+
+      entries.forEach(e => { e.flavor = normalizeFlavor(e.flavor); });
+
+      entries.sort((a, b) => {
+        const dateA = new Date(a.criado_em || a.created_at || a.date || 0);
+        const dateB = new Date(b.criado_em || b.created_at || b.date || 0);
+        return dateB - dateA;
+      });
+
+      render();
+    }
+
+    function render() {
+      const total = entries.length;
+      els.total.innerText = total;
+      els.bar.style.width = Math.min((total / GOAL) * 100, 100) + "%";
+
+      const latestEntry = entries.length ? entries[0] : null;
+      if (latestEntry) {
+        applyDynamicGlobalTheme(latestEntry.flavor);
+        pauseGlowCycle(18000);
+      } else {
+        applyDynamicGlobalTheme(null);
+      }
+
+      const pCounts = {}; NAMES.forEach(n => pCounts[n] = 0);
+      const fCounts = {}; ENABLED_FLAVORS.forEach(f => fCounts[f.name] = 0);
+
+      entries.forEach(e => {
+        const n = String(e.name || "").trim();
+        const f = normalizeFlavor(e.flavor);
+
+        if (pCounts[n] !== undefined) pCounts[n]++;
+        if (fCounts[f] !== undefined) fCounts[f]++;
+      });
+
+      const sortedP = Object.entries(pCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const maxP = sortedP[0]?.[1] || 1;
+
+      els.ranking.innerHTML = sortedP.map(([n, c]) => `
+        <div class="ranking-row">
+          <div class="rk-name">${n}</div>
+          <div class="rk-track">
+            <div class="rk-fill" style="width:${Math.max((c/maxP)*100, 1)}%; background:#fff;"></div>
+          </div>
+          <div class="rk-val">${c}</div>
+        </div>
+      `).join('');
+
+      const sortedF = Object.entries(fCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const maxF = sortedF[0]?.[1] || 1;
+
+      els.flavors.innerHTML = sortedF.map(([n, c]) => {
+        const fMeta = FLAVORS.find(f => f.name === n);
+        const style = fMeta ? fMeta.style : "background:#ccc;";
+        return `
+          <div class="ranking-row">
+            <div class="rk-name">${n}</div>
+            <div class="rk-track">
+              <div class="rk-fill" style="width:${Math.max((c/maxF)*100, 1)}%; ${style}"></div>
+            </div>
+            <div class="rk-val">${c}</div>
+          </div>
+        `;
+      }).join('');
+
+      els.history.innerHTML = entries.slice(0, 10).map(e => {
+        const f = normalizeFlavor(e.flavor);
+        const fMeta = FLAVORS.find(x => x.name === f);
+        const style = fMeta ? fMeta.style : "background:#ccc;";
+        const parts = String(e.date || "").split('-');
+        const d = parts[2] || "";
+        const m = parts[1] || "";
+        return `
+          <div class="hist-item">
+            <div class="hist-info">
+              <div class="hist-dot" style="${style}"></div>
+              <div class="hist-text">
+                <strong>${String(e.name || "")}</strong>
+                <span>${f} • ${d}/${m}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function checkSystemStatus() {
+      els.status.innerHTML = "📡 PINGANDO SERVIDOR...";
+      els.status.className = 'system-status';
+      const start = performance.now();
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+        const res = await fetch(`/database.csv?ping=${Date.now()}`, {
+          method: 'HEAD',
+          signal: controller.signal,
+          cache: "no-store"
+        });
+
+        clearTimeout(timeoutId);
+        const latency = Math.round(performance.now() - start);
+
+        if (res.ok) {
+          els.status.innerHTML = `🟢 ONLINE • Ping ${latency}ms<br><span style="color:#444">Toque para testar novamente</span>`;
+          els.status.classList.add('st-ok');
+        } else {
+          throw new Error("HTTP " + res.status);
+        }
+      } catch (e) {
+        els.status.innerHTML = `🔴 OFFLINE / BLOQUEADO (${e.name === 'AbortError' ? 'Timeout' : 'Erro'})<br>Verifique Nginx ou Docker • Toque para tentar`;
+        els.status.classList.add('st-err');
+      }
+    }
+
+    function openModal(savedOnServer = true) {
+      const missing = Math.max(GOAL - entries.length, 0);
+      els.modalMissing.innerText = missing;
+
+      if (savedOnServer) {
+        setTimeout(() => loadHybridData(true), 350);
+        setTimeout(() => loadHybridData(true), 1200);
+      }
+
+      pauseGlowCycle(12000);
+      els.modal.classList.add('open');
+    }
+
+    function closeModal() {
+      els.modal.classList.remove('open');
+      setTimeout(() => loadHybridData(true), 300);
+    }
+
+    function addAnother() {
+      closeModal();
+      els.date.value = today();
+      resetFlavorSelector();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function addEntry() {
+      const n = String(els.name.value || "").trim();
+      const f = normalizeFlavor(els.flavorInput.value);
+      const d = String(els.date.value || "").trim();
+
+      if (!n || !f || !d) { alert("Preencha todos os campos!"); return; }
+      if (!ENABLED_FLAVOR_SET.has(f)) { alert("Esse sabor está desativado."); return; }
+
+      els.btnAdd.disabled = true;
+      els.btnAdd.style.opacity = "0.85";
+
+      try {
+        const r = await fetch('/api/beat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: n, flavor: f, date: d }),
+          cache: "no-store"
+        });
+
+        if (!r.ok) throw new Error("HTTP " + r.status);
+
+        await loadHybridData(true);
+        openModal(true);
+      } catch (e) {
+        entries.unshift({ id: uuid(), name: n, flavor: f, date: d, created_at: new Date().toISOString() });
+        saveLocal();
+        render();
+        openModal(false);
+      } finally {
+        els.btnAdd.disabled = false;
+        els.btnAdd.style.opacity = "1";
+      }
+    }
+
+    async function init() {
+      const defaultName = document.createElement('option');
+      defaultName.value = "";
+      defaultName.text = "Selecione...";
+      defaultName.disabled = true;
+      defaultName.selected = true;
+      els.name.appendChild(defaultName);
+
+      NAMES.forEach(n => {
+        const opt = document.createElement('option');
+        opt.value = n;
+        opt.innerText = n;
+        els.name.appendChild(opt);
+      });
+
+      ENABLED_FLAVORS.forEach(f => {
+        const opt = document.createElement('div');
+        opt.className = 'custom-option';
+        opt.dataset.value = f.name;
+        opt.innerHTML = `<span>${f.name}</span><div class="flavor-dot-small" style="${f.style}"></div>`;
+        opt.onclick = (e) => { e.stopPropagation(); selectFlavor(f.name); };
+        els.flavorOptions.appendChild(opt);
+      });
+
+      els.flavorTrigger.onclick = (e) => {
+        e.stopPropagation();
+        els.flavorWrapper.classList.toggle('open');
+      };
+
+      document.addEventListener('click', (e) => {
+        if (!els.flavorWrapper.contains(e.target)) els.flavorWrapper.classList.remove('open');
+      });
+
+      els.date.value = today();
+
+      const minLoadTime = new Promise(r => setTimeout(r, 800));
+      await Promise.all([loadHybridData(true), minLoadTime]);
+
+      els.loaderScreen.classList.add('hidden');
+      checkSystemStatus();
+      startGlowCycle();
+    }
+
+    els.btnAdd.onclick = addEntry;
+    els.btnToday.onclick = () => els.date.value = today();
+    els.btnModalClose.onclick = closeModal;
+    els.btnModalAdd.onclick = addAnother;
+    els.status.onclick = checkSystemStatus;
+
+    init();
+  </script>
+</body>
+</html>
